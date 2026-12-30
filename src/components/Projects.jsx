@@ -32,6 +32,11 @@ import imgEtudiants from '../assets/projects/gestion-etudiants.webp'
 import imgMeteoPopup from '../assets/projects/meteojs-popup.webp'
 import imgMeteoListe from '../assets/projects/meteojs-liste.webp'
 import imgPolynome from '../assets/projects/polynome-doc.webp'
+import imgMcRecherche from '../assets/minecraft/recherche.png'
+import imgMcComparaison from '../assets/minecraft/comparaison.png'
+import imgMcFavoris from '../assets/minecraft/favoris.png'
+import imgMcHistorique from '../assets/minecraft/historique.png'
+import imgMcThemeClair from '../assets/minecraft/theme-clair.png'
 
 const LANGUAGE_COLORS = {
   JavaScript: '#f7df1e',
@@ -60,6 +65,10 @@ const LANGUAGE_COLORS = {
   'API REST': '#22d3ee',
   Doxygen: '#2c4aa8',
   Boost: '#e17f2b',
+  JavaFX: '#5b9bd5',
+  SQLite: '#4fa3d1',
+  Maven: '#e0465e',
+  JUnit: '#25a162',
   Default: '#6b7280',
 }
 
@@ -146,6 +155,32 @@ const PROJECTS = [
     video: null,
     accent: '#0ea5e9',
     emoji: '🎓',
+  },
+  {
+    id: 'stats-minecraft',
+    tag: 'R3.04 · Qualité de dev',
+    title: 'Statistiques de Joueurs Minecraft',
+    languages: ['Java', 'JavaFX', 'SQLite', 'Maven', 'JUnit', 'API REST', 'JSON'],
+    description:
+      "Application de bureau JavaFX qui affiche les statistiques des joueurs du serveur Minecraft Hypixel (Bed Wars, SkyWars, Duels). Réalisée en binôme. Captures faites en mode démo, avec des statistiques fictives.",
+    highlights: [
+      'Appels aux API Mojang et Hypixel dans un thread séparé, lecture du JSON avec Gson',
+      'Base SQLite locale : favoris, historique et cache de 5 minutes',
+      'Comparaison de 2 à 4 joueurs, avec la meilleure valeur mise en évidence',
+      'Design patterns : Singleton, Facade, Proxy, Observer, Template Method',
+      '31 tests unitaires JUnit, thème clair / sombre et mode démo sans clé API',
+    ],
+    repo: { url: 'https://github.com/alanajar/Statistiques-de-joueurs-Minecraft', host: 'github' },
+    images: [
+      { src: imgMcRecherche, caption: 'Profil d’un joueur et statistiques par mode de jeu (données fictives)' },
+      { src: imgMcComparaison, caption: 'Comparaison de trois joueurs sur Bed Wars (données fictives)' },
+      { src: imgMcFavoris, caption: 'Joueurs favoris avec leur statut' },
+      { src: imgMcHistorique, caption: 'Historique des recherches' },
+      { src: imgMcThemeClair, caption: 'Le même profil en thème clair' },
+    ],
+    video: null,
+    accent: '#84cc16',
+    emoji: '⛏️',
   },
   {
     id: 'meteojs',
@@ -258,10 +293,11 @@ const PROJECTS = [
 const FILTERS = [
   { label: 'Tous', match: () => true },
   { label: 'C / C++', match: (p) => p.languages.some((l) => l === 'C++' || l === 'C') },
+  { label: 'Java', match: (p) => p.languages.includes('Java') },
   { label: 'Qt', match: (p) => p.languages.includes('Qt') },
   { label: 'Web / JS', match: (p) => p.languages.some((l) => ['HTML', 'CSS', 'React', 'TypeScript', 'JavaScript'].includes(l)) },
   { label: 'Python', match: (p) => p.languages.includes('Python') },
-  { label: 'Bases de données', match: (p) => p.languages.includes('SQL') },
+  { label: 'Bases de données', match: (p) => p.languages.some((l) => l === 'SQL' || l === 'SQLite') },
 ]
 
 const coverOf = (project) => project.cover || project.images?.[0]?.src || null

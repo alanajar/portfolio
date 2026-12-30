@@ -55,6 +55,7 @@ const skillCategories = [
     skills: [
       { name: 'PostgreSQL', level: 70, icon: '🐘' },
       { name: 'MySQL', level: 65, icon: '🐬' },
+      { name: 'SQLite', level: 30, icon: '🪶' },
       { name: 'JSON / XML', level: 70, icon: '📄' },
       { name: 'Jupyter / SageMath', level: 60, icon: '📓' },
     ],
@@ -71,6 +72,9 @@ const skillCategories = [
       { name: 'Webpack / Vite', level: 50, icon: '📦' },
       { name: 'Postman', level: 40, icon: '📮' },
       { name: 'Docker', level: 20, icon: '🐳' },
+      { name: 'Maven', level: 20, icon: '🏹' },
+      { name: 'JUnit', level: 20, icon: '🧪' },
+      { name: 'Gson', level: 20, icon: '🔗' },
     ],
   },
   {
